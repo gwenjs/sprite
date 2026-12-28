@@ -1,7 +1,12 @@
 {
   ".": {
-    "values": [],
-    "types": []
+    "values": [
+      "defineSheet"
+    ],
+    "types": [
+      "SpriteClip",
+      "SpriteSheet"
+    ]
   },
   "./module": {
     "values": [

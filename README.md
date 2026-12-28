@@ -2,12 +2,12 @@
 
 Animated sprites for the [GWEN](https://github.com/gwenjs/gwen) game framework, on any renderer.
 
-Work in progress: nothing is published yet, and the package has no public name yet. The plan is in
-[issue #1](https://github.com/gwenjs/sprite/issues/1).
+Work in progress: nothing is published yet, and nothing is drawn yet. The plan is in
+[issue #1](https://github.com/gwenjs/sprite/issues/1). Docs: <https://gwenjs.github.io/sprite/>.
 
-| Entry | What |
+| Entry | Names |
 |---|---|
-| `@gwenjs/sprite` | What a game uses |
+| `@gwenjs/sprite` | `defineSheet`; types `SpriteClip`, `SpriteSheet` |
 | `@gwenjs/sprite/module` | `default`, the module to list in `gwen.config.ts` |
 
 ## Work on the package
@@ -26,4 +26,4 @@ The script moves the `@gwenjs/*` pins of `package.json` and the lockfile to the 
 writes a `.npmrc` with the address of a registry that stops with it: delete `.npmrc`, and restore the
 two other files if you do not want the new pins. `git grep -n 127.0.0.1` must find it in this README only.
 
-Then `pnpm lint`, `pnpm format:check` and `pnpm test`. The tests read `dist`, so build first.
+Then `pnpm lint`, `pnpm format:check` and `pnpm test`. `pnpm docs:dev` shows the docs. The tests read `dist`, so build first.
