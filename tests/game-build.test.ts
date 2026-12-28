@@ -15,20 +15,25 @@ afterAll(() => {
   rmSync(games, { recursive: true, force: true });
 });
 
-/** The JavaScript of a game whose system file ends with `code`. */
-async function bundle(name: string, code: string): Promise<string> {
+/** The JavaScript of a game that lists `modules`, and whose actor runs `code`. */
+async function bundle(name: string, code: string, modules = "sprite(), renderer"): Promise<string> {
   const dir = path.join(games, name);
   const files = {
     "package.json": `{ "name": "fixture-${name}", "private": true, "type": "module" }`,
     "index.html": `<script type="module" src="/@gwenjs/gwen-entry"></script>`,
     "gwen.config.ts": `import sprite from "@gwenjs/sprite/module";
-export default { modules: [sprite()], engine: { variant: "light", maxEntities: 64 } };`,
+import { defineGwenModule } from "@gwenjs/kit/module";
+const renderer = defineGwenModule({ meta: { name: "fixture-renderer" }, implements: { visual: "/src/visual.ts" }, setup() {} });
+export default { modules: [${modules}], engine: { variant: "light", maxEntities: 64 } };`,
+    "src/visual.ts": `const view = (look) => ({ set: (change) => console.log("drawn-by-the-fixture", look, change) });
+export { view as useBox, view as useImage };
+export const preloadImage = async () => {};`,
     "src/plugins/game.ts": `import { definePlugin } from "@gwenjs/kit/plugin";
-import { Game } from "../systems/Game";
-export default definePlugin(() => ({ name: "fixture:game", setup: (engine) => engine.use(Game()) }));`,
-    "src/systems/Game.ts": `import { defineSystem } from "@gwenjs/core/system";
+import { Hero } from "../actors/Hero";
+export default definePlugin(() => ({ name: "fixture:game", setup: (engine) => engine.use(Hero.plugin) }));`,
+    "src/actors/Hero.ts": `import { defineActor } from "@gwenjs/core/actor";
 const knight = defineSheet({ image: "/hero-of-the-test.png", frame: [20, 20], columns: 4, clips: { idle: { frames: [0] } } });
-export const Game = defineSystem("Game", () => { ${code} });`,
+export const Hero = defineActor("Hero", () => { ${code} return {}; });`,
   };
   for (const [file, text] of Object.entries(files)) {
     mkdirSync(path.dirname(path.join(dir, file)), { recursive: true });
@@ -56,6 +61,21 @@ it("a game calls defineSheet with no import, once the module is listed", async (
     sheet: code.includes("/hero-of-the-test.png"),
     unknownName: code.includes("defineSheet"),
   }).toEqual({ sheet: true, unknownName: false });
+}, 60_000);
+
+it("the build links useSprite to the renderer that the game lists", async () => {
+  const code = await bundle("drawn", 'useSprite(knight, "idle");');
+  expect({
+    renderer: code.includes("drawn-by-the-fixture"),
+    unknownName: code.includes("useSprite"),
+    entry: code.includes("#gwen/visual"),
+  }).toEqual({ renderer: true, unknownName: false, entry: false });
+}, 60_000);
+
+it("a game that lists no renderer does not build: the error names #gwen/visual", async () => {
+  await expect(bundle("alone", "console.log(knight.image.key);", "sprite()")).rejects.toThrow(
+    'failed to resolve import "#gwen/visual"',
+  );
 }, 60_000);
 
 it("a sheet that nobody uses is not in the game", async () => {
