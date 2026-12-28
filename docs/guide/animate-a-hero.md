@@ -10,7 +10,7 @@ A hero that runs and jumps needs one picture, called a **sheet**. The picture is
 gwen add @gwenjs/sprite
 ```
 
-The command lists the module in `gwen.config.ts`. The game then uses `defineSheet` and `useSprite` with no import.
+The command lists the module in `gwen.config.ts`. The game then uses `defineSheet`, `useSprite` and `sprite` with no import.
 
 ```ts
 // gwen.config.ts
@@ -98,6 +98,32 @@ The clips play in game time. A pause of the game stops them, and a slow motion s
 A flipped picture stays at its place.
 
 An actor that comes back from a pool starts its first clip again. `useSprite` does not undo what `set` changed.
+
+## Let the state choose the clip
+
+Some actors take a `Look`: a function that draws them. `sprite` makes one from a sheet.
+
+```ts
+export const look = sprite(knight);
+```
+
+The look plays the clip named like the state of the actor, and flips the picture when the actor faces left. The clip changes in the same step as the state, when an `onUpdate` changes the state.
+
+When a state has no clip of its name, give it one. You can also give another clip to a state that has one. The other states keep the clip of their name:
+
+```ts
+const mapped = sprite(knight, { climb: "run" });
+```
+
+A state with no clip is a type error where the actor takes the look.
+
+Do not name a variable `sprite` in a file that calls `sprite` with no import: the build then leaves the call without its import. Name the variable `body`, or import `sprite` yourself.
+
+An actor that comes back from a pool starts again with its first clip, on its first side.
+
+The size comes from the sheet, not from the actor. The `order` of the sheet wins over the one of the actor.
+
+To write your own look, use the types `Look` and `LookSubject`. This package exports them again with `VisualStyle`, `HexColor` and `AssetRef`.
 
 ## Names are checked
 

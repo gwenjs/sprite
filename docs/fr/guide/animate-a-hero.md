@@ -10,7 +10,7 @@ Un héros qui court et qui saute a besoin d'une seule image, appelée **planche*
 gwen add @gwenjs/sprite
 ```
 
-La commande ajoute le module dans `gwen.config.ts`. Le jeu utilise ensuite `defineSheet` et `useSprite` sans import.
+La commande ajoute le module dans `gwen.config.ts`. Le jeu utilise ensuite `defineSheet`, `useSprite` et `sprite` sans import.
 
 ```ts
 // gwen.config.ts
@@ -98,6 +98,32 @@ Les clips suivent le temps de jeu. Une pause du jeu les arrête, et un ralenti l
 Une image retournée reste à sa place.
 
 Un acteur qui revient d'un groupe de réutilisation (`pool`) relance son premier clip. `useSprite` n'annule pas ce que `set` a changé.
+
+## Laisser l'état choisir le clip
+
+Certains acteurs prennent un `Look` : une fonction qui les dessine. `sprite` en fait un avec une planche.
+
+```ts
+export const look = sprite(knight);
+```
+
+Le look joue le clip qui porte le nom de l'état de l'acteur, et retourne l'image quand l'acteur regarde à gauche. Le clip change dans le même pas que l'état, quand un `onUpdate` change l'état.
+
+Quand un état n'a pas de clip à son nom, donnez-lui-en un. Vous pouvez aussi donner un autre clip à un état qui en a un. Les autres états gardent le clip de leur nom :
+
+```ts
+const mapped = sprite(knight, { climb: "run" });
+```
+
+Un état sans clip est une erreur de type, là où l'acteur prend le look.
+
+Ne nommez pas une variable `sprite` dans un fichier qui appelle `sprite` sans import : le build laisse alors l'appel sans son import. Nommez la variable `body`, ou importez `sprite` vous-même.
+
+Un acteur qui revient d'un groupe de réutilisation repart avec son premier clip, de son premier côté.
+
+La taille vient de la planche, pas de l'acteur. L'`order` de la planche passe avant celui de l'acteur.
+
+Pour écrire votre propre look, utilisez les types `Look` et `LookSubject`. Ce paquet les exporte à nouveau, avec `VisualStyle`, `HexColor` et `AssetRef`.
 
 ## Les noms sont vérifiés
 
