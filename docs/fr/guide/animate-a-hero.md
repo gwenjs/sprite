@@ -1,5 +1,7 @@
 # Animer un héros
 
+**En cours de travail.** Le paquet n'est pas encore sur npm : l'installation ci-dessous ne marche pas aujourd'hui. Une planche est seulement décrite : rien n'est encore dessiné ni joué.
+
 Un héros qui court et qui saute a besoin d'une seule image, appelée **planche**. L'image est coupée en cases de même taille. Un **clip** est une liste de cases qui porte un nom.
 
 ## Installer

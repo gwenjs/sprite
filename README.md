@@ -3,7 +3,7 @@
 Animated sprites for the [GWEN](https://github.com/gwenjs/gwen) game framework, on any renderer.
 
 Work in progress: nothing is published yet, and nothing is drawn yet. The plan is in
-[issue #1](https://github.com/gwenjs/sprite/issues/1). Docs: <https://gwenjs.github.io/sprite/>.
+[issue #1](https://github.com/gwenjs/sprite/issues/1).
 
 | Entry | Names |
 |---|---|
