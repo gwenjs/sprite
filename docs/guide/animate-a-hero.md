@@ -1,5 +1,7 @@
 # Animate a hero
 
+**Work in progress.** The package is not on npm yet, so the install below does not work today. A sheet is only described: nothing is drawn or played yet.
+
 A hero that runs and jumps needs one picture, called a **sheet**. The picture is cut in cells of the same size. A **clip** is a list of cells with a name.
 
 ## Install
@@ -52,7 +54,7 @@ Cell 0 is at the top left. Count to the right, then down.
 | `pixelated` | `false` | `true` keeps the pixels sharp when the picture is drawn larger. |
 | `clips` | required | The clips, by name. |
 
-A clip has these fields:
+The fields of a clip:
 
 | Field | Default | Meaning |
 |---|---|---|
