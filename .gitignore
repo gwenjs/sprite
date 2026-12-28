@@ -5,3 +5,4 @@ coverage/
 .DS_Store
 # Written by the stack harness: the address of a throw-away registry.
 .npmrc
+/.games-*/
