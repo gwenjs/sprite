@@ -1,6 +1,6 @@
 # Animer un héros
 
-**En cours de travail.** Le paquet n'est pas encore sur npm : l'installation ci-dessous ne marche pas aujourd'hui. Une planche est seulement décrite : rien n'est encore dessiné ni joué.
+**En cours de travail.** Le paquet n'est pas encore sur npm : l'installation ci-dessous ne marche pas aujourd'hui. Aucun moteur de rendu ne dessine encore d'images : elles arrivent avec [gwen#2040](https://github.com/gwenjs/gwen/issues/2040).
 
 Un héros qui court et qui saute a besoin d'une seule image, appelée **planche**. L'image est coupée en cases de même taille. Un **clip** est une liste de cases qui porte un nom.
 
@@ -10,15 +10,17 @@ Un héros qui court et qui saute a besoin d'une seule image, appelée **planche*
 gwen add @gwenjs/sprite
 ```
 
-La commande ajoute le module dans `gwen.config.ts`. Le jeu utilise ensuite `defineSheet` sans import.
+La commande ajoute le module dans `gwen.config.ts`. Le jeu utilise ensuite `defineSheet` et `useSprite` sans import.
 
 ```ts
 // gwen.config.ts
 import { defineConfig } from "@gwenjs/app";
 import sprite from "@gwenjs/sprite/module";
 
-export default defineConfig({ modules: [sprite()] });
+export default defineConfig({ modules: [sprite()] }); // ajoutez ici votre moteur de rendu : voir plus bas
 ```
+
+Ajoutez aussi un moteur de rendu dans `modules` : un module qui implémente `#gwen/visual`. Ce paquet ne dessine rien lui-même. Sans moteur de rendu, le build s'arrête avec `failed to resolve import "#gwen/visual"`, même pour un jeu qui appelle seulement `defineSheet`.
 
 ## Décrire la planche
 
@@ -50,7 +52,9 @@ La case 0 est en haut à gauche. Comptez vers la droite, puis vers le bas.
 | `image` | obligatoire | L'url de l'image, ou une ref de `defineAsset("image", url)` de `@gwenjs/assets`. |
 | `frame` | obligatoire | Largeur et hauteur d'une case, en pixels de l'image. |
 | `columns` | obligatoire | Nombre de cases sur une ligne de l'image. |
-| `w`, `h` | la taille d'une case | Largeur et hauteur du dessin. |
+| `w`, `h` | la taille d'une case | Largeur et hauteur du dessin. Avec une seule des deux, l'autre garde la forme de la case. |
+| `anchor` | `[0.5, 0.5]` | Le point de la case posé sur l'acteur, de 0 à 1. |
+| `order`, `opacity` | `0`, `1` | Un ordre plus grand est devant. |
 | `pixelated` | `false` | `true` garde les pixels nets quand l'image est agrandie. |
 | `clips` | obligatoire | Les clips, par nom. |
 
@@ -64,6 +68,37 @@ Un clip a ces champs :
 
 `defineSheet` ne charge rien. Une planche que le jeu n'utilise pas n'est pas dans le build.
 
+## La dessiner sur un acteur
+
+`useSprite` dessine la planche sur l'acteur qui l'appelle. L'image suit l'acteur.
+
+```ts
+import { defineActor, onStart } from "@gwenjs/core/actor";
+import { knight } from "../art";
+
+export const Hero = defineActor("Hero", () => {
+  const body = useSprite(knight, "idle");
+  onStart(() => body.play("run"));
+  return { turn: (left: boolean) => body.set({ flipX: left }) };
+});
+```
+
+Les clips suivent le temps de jeu. Une pause du jeu les arrête, et un ralenti les ralentit.
+
+`useSprite` donne un `Sprite` :
+
+| Membre | Rôle |
+|---|---|
+| `clip` | Le nom du clip en cours. |
+| `done` | `true` quand un clip `once` a montré sa dernière case pendant tout son temps. |
+| `play(clip)` | Lance un clip. Le clip déjà en cours continue. |
+| `play(clip, { restart: true })` | Le relance depuis sa première case. |
+| `set(change)` | Change l'aspect, avec un `SpriteChange` : `flipX`, `flipY`, `tint` (une `HexColor`), `opacity`, `visible`, `order`, `anchor`, `w`, `h`. |
+
+Une image retournée reste à sa place.
+
+Un acteur qui revient d'un groupe de réutilisation (`pool`) relance son premier clip. `useSprite` n'annule pas ce que `set` a changé.
+
 ## Les noms sont vérifiés
 
 `defineSheet` donne un `SpriteSheet<"idle" | "run" | "jump" | "fall">`. `SpriteClip` est le type d'un clip. L'éditeur connaît les clips, et un nom faux est une erreur de type :
@@ -71,3 +106,5 @@ Un clip a ces champs :
 ```ts
 knight.clips.swim; // erreur : la planche n'a pas de clip `swim`
 ```
+
+Un nom qui vient d'un fichier est vérifié quand le jeu tourne. Voir [`SPRITE:CLIP_UNKNOWN`](../api/errors.md#sprite-clip-unknown).

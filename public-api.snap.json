@@ -1,10 +1,17 @@
 {
   ".": {
     "values": [
-      "defineSheet"
+      "GwenSpriteError",
+      "SpriteErrorCodes",
+      "defineSheet",
+      "useSprite"
     ],
     "types": [
+      "HexColor",
+      "Sprite",
+      "SpriteChange",
       "SpriteClip",
+      "SpriteErrorCode",
       "SpriteSheet"
     ]
   },

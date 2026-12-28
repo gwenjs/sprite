@@ -1,4 +1,4 @@
-import type { AssetRef } from "@gwenjs/schema";
+import type { AssetRef, VisualStyle } from "@gwenjs/schema";
 
 /** One animation of a sheet. */
 export interface SpriteClip {
@@ -10,17 +10,16 @@ export interface SpriteClip {
   readonly once?: boolean;
 }
 
-/** A picture cut in equal cells, and its clips by name. Plain data. */
-export interface SpriteSheet<Clip extends string = string> {
+/**
+ * A picture cut in equal cells, and its clips by name. Plain data. With no `w` and no `h`, a cell is
+ * drawn at its size in the picture. With one of the two, the other keeps the shape of the cell.
+ */
+export interface SpriteSheet<Clip extends string = string> extends Omit<VisualStyle, "visible"> {
   readonly image: AssetRef<"image">;
   /** Width and height of one cell, in pixels of the picture. */
   readonly frame: readonly [w: number, h: number];
   /** Cells on one line of the picture. */
   readonly columns: number;
-  /** Drawn width. Default: the width of a cell. */
-  readonly w?: number;
-  /** Drawn height. Default: the height of a cell. */
-  readonly h?: number;
   /** Keeps the pixels sharp when the picture is drawn larger. Default: smooth. */
   readonly pixelated?: boolean;
   readonly clips: Readonly<Record<Clip, SpriteClip>>;
