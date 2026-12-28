@@ -22,5 +22,8 @@ cd <stack>   # not in the package: its .npmrc would break the script
 node <gwen>/scripts/stack/registry.mjs run --out . --satellite <this-directory> --cmd "pnpm build"
 ```
 
-Then, in this directory: `pnpm lint`, `pnpm format:check` and `pnpm test`. The tests read `dist`, so
-build first. Before a push, `git grep -n 127.0.0.1 -- pnpm-lock.yaml` must print nothing.
+The script moves the `@gwenjs/*` pins of `package.json` and the lockfile to the version of that run, and
+writes a `.npmrc` with the address of a registry that stops with it: delete `.npmrc`, and restore the
+two other files if you do not want the new pins. `git grep -n 127.0.0.1` must find it in this README only.
+
+Then `pnpm lint`, `pnpm format:check` and `pnpm test`. The tests read `dist`, so build first.
