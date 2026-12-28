@@ -1,4 +1,7 @@
 import { defineGwenModule } from "@gwenjs/kit/module";
 
-/** Inert: the test of the name fails on it. */
-export default defineGwenModule({ meta: { name: "inert" }, setup() {} });
+/** The build side of the package. A sprite is plain code of the game: no engine plugin to install. */
+export default defineGwenModule({
+  meta: { name: "@gwenjs/sprite" },
+  setup() {},
+});
