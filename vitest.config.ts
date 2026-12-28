@@ -1,6 +1,9 @@
 import { defineConfig } from "vitest/config";
+import { entryAliases } from "./tests/support/aliases.js";
 
 export default defineConfig({
+  resolve: { alias: entryAliases },
+  define: { __GWEN_DEV__: "true" },
   test: {
     environment: "node",
     include: ["tests/**/*.test.ts"],
