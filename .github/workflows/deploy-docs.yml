@@ -10,8 +10,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: ${{ github.event_name == 'pull_request' && format('pages-pr-{0}', github.event.number) || 'pages' }}
@@ -29,8 +27,7 @@ jobs:
         with:
           node-version: "22"
           cache: pnpm
-      # The docs need VitePress only. The @gwenjs/* pins of main exist on no registry before the
-      # framework is published, so drop them: the third-party versions still come from the lockfile.
+      # The docs need VitePress only, and the unpublished @gwenjs/* pins cannot be installed.
       - name: Install the docs tooling
         run: |
           jq 'def strip: with_entries(select(.key | startswith("@gwenjs/") | not));
@@ -51,6 +48,9 @@ jobs:
 
   deploy:
     if: github.event_name != 'pull_request'
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
