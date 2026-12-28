@@ -3,13 +3,18 @@
     "values": [
       "GwenSpriteError",
       "SpriteErrorCodes",
+      "box",
       "defineSheet",
+      "image",
+      "preloadLooks",
       "sprite",
       "useSprite"
     ],
     "types": [
       "AssetRef",
+      "BoxStyle",
       "HexColor",
+      "ImageStyle",
       "Look",
       "LookSubject",
       "Sprite",
