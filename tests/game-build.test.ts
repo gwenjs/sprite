@@ -77,7 +77,8 @@ it("the build links useSprite to the renderer that the game lists", async () => 
 
 it("a game that lists no renderer does not build: the error names #gwen/visual", async () => {
   await expect(bundle("alone", "console.log(knight.image.key);", "sprite()")).rejects.toThrow(
-    'failed to resolve import "#gwen/visual"',
+    // The words of the bundler, then the ones of gwenjs/gwen#2112. A stack has one of them.
+    /failed to resolve import "#gwen\/visual"|"#gwen\/visual"[^\n]*has no implementation/,
   );
 }, 60_000);
 

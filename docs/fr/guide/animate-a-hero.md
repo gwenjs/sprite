@@ -20,7 +20,7 @@ import sprite from "@gwenjs/sprite/module";
 export default defineConfig({ modules: [sprite()] }); // ajoutez ici votre moteur de rendu : voir plus bas
 ```
 
-Ajoutez aussi un moteur de rendu dans `modules` : un module qui implémente `#gwen/visual`. Ce paquet ne dessine rien lui-même. Sans moteur de rendu, le build s'arrête avec `failed to resolve import "#gwen/visual"`, même pour un jeu qui appelle seulement `defineSheet`.
+Ajoutez aussi un moteur de rendu dans `modules` : un module qui implémente `#gwen/visual`. Ce paquet ne dessine rien lui-même. Sans moteur de rendu, le build s'arrête avec une erreur qui nomme `#gwen/visual`, même pour un jeu qui appelle seulement `defineSheet`.
 
 ## Décrire la planche
 

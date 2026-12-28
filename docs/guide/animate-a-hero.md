@@ -20,7 +20,7 @@ import sprite from "@gwenjs/sprite/module";
 export default defineConfig({ modules: [sprite()] }); // add your renderer here: see below
 ```
 
-List a renderer too, in the same `modules`: a module that implements `#gwen/visual`. This package draws nothing by itself. Without one, the build stops with `failed to resolve import "#gwen/visual"`, even for a game that only calls `defineSheet`.
+List a renderer too, in the same `modules`: a module that implements `#gwen/visual`. This package draws nothing by itself. Without one, the build stops with an error that names `#gwen/visual`, even for a game that only calls `defineSheet`.
 
 ## Describe the sheet
 
