@@ -1,6 +1,6 @@
 # Animate a hero
 
-**Work in progress.** The package is not on npm yet, so the install below does not work today. A sheet is only described: nothing is drawn or played yet.
+**Work in progress.** The package is not on npm yet, so the install below does not work today. No renderer draws pictures yet either: they come with [gwen#2040](https://github.com/gwenjs/gwen/issues/2040).
 
 A hero that runs and jumps needs one picture, called a **sheet**. The picture is cut in cells of the same size. A **clip** is a list of cells with a name.
 
@@ -10,15 +10,17 @@ A hero that runs and jumps needs one picture, called a **sheet**. The picture is
 gwen add @gwenjs/sprite
 ```
 
-The command lists the module in `gwen.config.ts`. The game then uses `defineSheet` with no import.
+The command lists the module in `gwen.config.ts`. The game then uses `defineSheet` and `useSprite` with no import.
 
 ```ts
 // gwen.config.ts
 import { defineConfig } from "@gwenjs/app";
 import sprite from "@gwenjs/sprite/module";
 
-export default defineConfig({ modules: [sprite()] });
+export default defineConfig({ modules: [sprite()] }); // add your renderer here: see below
 ```
+
+List a renderer too, in the same `modules`: a module that implements `#gwen/visual`. This package draws nothing by itself. Without one, the build stops with `failed to resolve import "#gwen/visual"`, even for a game that only calls `defineSheet`.
 
 ## Describe the sheet
 
@@ -50,7 +52,9 @@ Cell 0 is at the top left. Count to the right, then down.
 | `image` | required | The url of the picture, or a ref from `defineAsset("image", url)` of `@gwenjs/assets`. |
 | `frame` | required | Width and height of one cell, in pixels of the picture. |
 | `columns` | required | Cells on one line of the picture. |
-| `w`, `h` | the size of a cell | Drawn width and height. |
+| `w`, `h` | the size of a cell | Drawn width and height. With one of the two, the other keeps the shape of the cell. |
+| `anchor` | `[0.5, 0.5]` | The point of the cell put on the actor, from 0 to 1. |
+| `order`, `opacity` | `0`, `1` | A higher order is in front. |
 | `pixelated` | `false` | `true` keeps the pixels sharp when the picture is drawn larger. |
 | `clips` | required | The clips, by name. |
 
@@ -64,6 +68,37 @@ The fields of a clip:
 
 `defineSheet` loads nothing. A sheet that the game does not use is not in the build.
 
+## Draw it on an actor
+
+`useSprite` draws the sheet on the actor that calls it. The picture follows the actor.
+
+```ts
+import { defineActor, onStart } from "@gwenjs/core/actor";
+import { knight } from "../art";
+
+export const Hero = defineActor("Hero", () => {
+  const body = useSprite(knight, "idle");
+  onStart(() => body.play("run"));
+  return { turn: (left: boolean) => body.set({ flipX: left }) };
+});
+```
+
+The clips play in game time. A pause of the game stops them, and a slow motion slows them.
+
+`useSprite` gives a `Sprite`:
+
+| Member | Meaning |
+|---|---|
+| `clip` | The name of the clip that plays. |
+| `done` | `true` once a clip with `once` has shown its last cell for its whole time. |
+| `play(clip)` | Starts a clip. The clip that already plays goes on. |
+| `play(clip, { restart: true })` | Starts it again from its first cell. |
+| `set(change)` | Changes the look, with a `SpriteChange`: `flipX`, `flipY`, `tint` (a `HexColor`), `opacity`, `visible`, `order`, `anchor`, `w`, `h`. |
+
+A flipped picture stays at its place.
+
+An actor that comes back from a pool starts its first clip again. `useSprite` does not undo what `set` changed.
+
 ## Names are checked
 
 `defineSheet` gives a `SpriteSheet<"idle" | "run" | "jump" | "fall">`. `SpriteClip` is the type of one clip. The editor knows the clips, and a wrong name is a type error:
@@ -71,3 +106,5 @@ The fields of a clip:
 ```ts
 knight.clips.swim; // error: the sheet has no clip `swim`
 ```
+
+A name that comes from a file is checked when the game runs. See [`SPRITE:CLIP_UNKNOWN`](../api/errors.md#sprite-clip-unknown).

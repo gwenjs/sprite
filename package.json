@@ -61,6 +61,7 @@
     "vitest": "^4.1.2"
   },
   "gwen": {
-    "type": "plugin"
+    "type": "plugin",
+    "errorPrefix": "SPRITE"
   }
 }

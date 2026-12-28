@@ -1,3 +1,4 @@
+import { GwenSpriteError } from "./errors.js";
 import type { SpriteClip, SpriteSheet } from "./sheet.js";
 
 /**
@@ -34,12 +35,21 @@ export interface ClipClock<Clip extends string> {
   play(clip: Clip, options?: { readonly restart?: boolean }): void;
 }
 
-/** It checks nothing: every `fps` must be more than 0, and a name of a clip must be in `clips`. */
+/** It does not check `fps`: more than 0. */
 export function createClipClock<Clip extends string>(
   clips: SpriteSheet<Clip>["clips"],
   first: NoInfer<Clip>,
 ): ClipClock<Clip> {
-  let clip: Clip = first;
+  /** `name`, when it is a clip. A sheet typed with plain `string` names accepts every name. */
+  const known = (name: Clip): Clip => {
+    if (Object.hasOwn(clips, name)) return name;
+    throw new GwenSpriteError(
+      "SPRITE:CLIP_UNKNOWN",
+      `The sheet has no clip "${name}".`,
+      __GWEN_DEV__ ? `Use one of its clips: ${Object.keys(clips).join(", ")}.` : undefined,
+    );
+  };
+  let clip: Clip = known(first);
   let time = 0;
   return {
     get clip() {
@@ -60,7 +70,7 @@ export function createClipClock<Clip extends string>(
     },
     play(next, options) {
       if (next === clip && options?.restart !== true) return;
-      clip = next;
+      clip = known(next);
       time = 0;
     },
   };

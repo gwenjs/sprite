@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { isRecord, readJson, readText } from "./support/repo.js";
 
 const PAGES = ["docs/guide/animate-a-hero.md", "docs/fr/guide/animate-a-hero.md"];
+/** The names of the errors are on this page of each language. */
+const errorPage = (page: string): string => page.replace("guide/animate-a-hero", "api/errors");
 
 /** The public names of the root entry, values and types. */
 function publicNames(): unknown[] {
@@ -12,7 +14,7 @@ function publicNames(): unknown[] {
 describe.each(PAGES)("%s", (page) => {
   it("shows every public name", () => {
     expect(publicNames()).toContain("defineSheet");
-    const text = readText(page);
+    const text = readText(page) + readText(errorPage(page));
     expect(publicNames().filter((name) => !text.includes(String(name)))).toEqual([]);
   });
 });

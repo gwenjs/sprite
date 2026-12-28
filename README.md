@@ -2,12 +2,12 @@
 
 Animated sprites for the [GWEN](https://github.com/gwenjs/gwen) game framework, on any renderer.
 
-Work in progress: nothing is published yet, and nothing is drawn yet. The plan is in
+Work in progress: nothing is published yet, and no renderer draws pictures yet. The plan is in
 [issue #1](https://github.com/gwenjs/sprite/issues/1).
 
 | Entry | Names |
 |---|---|
-| `@gwenjs/sprite` | `defineSheet`; types `SpriteClip`, `SpriteSheet` |
+| `@gwenjs/sprite` | `defineSheet`, `useSprite`, `GwenSpriteError`, `SpriteErrorCodes`; types `HexColor`, `Sprite`, `SpriteChange`, `SpriteClip`, `SpriteErrorCode`, `SpriteSheet` |
 | `@gwenjs/sprite/module` | `default`, the module to list in `gwen.config.ts` |
 
 ## Work on the package
