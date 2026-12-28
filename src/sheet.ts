@@ -1,4 +1,5 @@
 import type { AssetRef, VisualStyle } from "@gwenjs/schema";
+import { picture } from "./picture.js";
 
 /** One animation of a sheet. */
 export interface SpriteClip {
@@ -33,9 +34,5 @@ export interface SpriteSheet<Clip extends string = string> extends Omit<VisualSt
 export function defineSheet<Clip extends string>(
   sheet: Omit<SpriteSheet<Clip>, "image"> & { readonly image: string | AssetRef<"image"> },
 ): SpriteSheet<Clip> {
-  const { image } = sheet;
-  return {
-    ...sheet,
-    image: typeof image === "string" ? { kind: "image", url: image, key: `image:${image}` } : image,
-  };
+  return { ...sheet, image: picture(sheet.image) };
 }

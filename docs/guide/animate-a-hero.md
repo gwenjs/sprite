@@ -10,7 +10,7 @@ A hero that runs and jumps needs one picture, called a **sheet**. The picture is
 gwen add @gwenjs/sprite
 ```
 
-The command lists the module in `gwen.config.ts`. The game then uses `defineSheet`, `useSprite` and `sprite` with no import.
+The command lists the module in `gwen.config.ts`. The game then uses every function of this package with no import.
 
 ```ts
 // gwen.config.ts
@@ -122,6 +122,37 @@ Do not name a variable `sprite` in a file that calls `sprite` with no import: th
 An actor that comes back from a pool starts again with its first clip, on its first side.
 
 The size comes from the sheet, not from the actor. The `order` of the sheet wins over the one of the actor.
+
+## Draw a picture or a box
+
+A look can also be one picture, or one box of one colour:
+
+```ts
+export const crate = image("/crate.png");
+export const door = box({ color: "#8a5a2b" });
+```
+
+Both have the size and the `order` of the actor. The second argument of `image`, an `ImageStyle`, changes the look: `image("/crate.png", { w: 60 })`. With only `w` or only `h`, the other keeps the shape of the picture, or the size of one copy with `repeat`. `box` takes the same fields in its `BoxStyle`, but it always keeps the size of the actor for the one that you leave out.
+
+## Load the pictures first
+
+Call `preloadLooks` in a scene. The scene starts when the pictures are here, so no frame shows the level without the hero:
+
+```ts
+import { defineScene } from "@gwenjs/core/scene";
+
+export const Level = defineScene("Level", () => {
+  preloadLooks([sprite(knight), crate, door]);
+});
+```
+
+A picture that two looks share is loaded once. A box has no picture: it loads nothing.
+
+A picture that does not load stops the scene with the error `CORE:SCENE_PRELOAD_FAILED`. Its `cause` is the error of the picture. Outside the factory of a scene, `preloadLooks` throws the `GwenContextError` of `onPreload`, which it calls.
+
+The rule of the names holds for `image` and `box` too: no variable of that name in a file that calls them with no import.
+
+## Write your own look
 
 To write your own look, use the types `Look` and `LookSubject`. This package exports them again with `VisualStyle`, `HexColor` and `AssetRef`.
 

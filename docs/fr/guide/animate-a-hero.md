@@ -10,7 +10,7 @@ Un héros qui court et qui saute a besoin d'une seule image, appelée **planche*
 gwen add @gwenjs/sprite
 ```
 
-La commande ajoute le module dans `gwen.config.ts`. Le jeu utilise ensuite `defineSheet`, `useSprite` et `sprite` sans import.
+La commande ajoute le module dans `gwen.config.ts`. Le jeu utilise ensuite toutes les fonctions de ce paquet sans import.
 
 ```ts
 // gwen.config.ts
@@ -122,6 +122,37 @@ Ne nommez pas une variable `sprite` dans un fichier qui appelle `sprite` sans im
 Un acteur qui revient d'un groupe de réutilisation repart avec son premier clip, de son premier côté.
 
 La taille vient de la planche, pas de l'acteur. L'`order` de la planche passe avant celui de l'acteur.
+
+## Dessiner une image ou une boîte
+
+Un look peut aussi être une seule image, ou une boîte d'une couleur :
+
+```ts
+export const crate = image("/crate.png");
+export const door = box({ color: "#8a5a2b" });
+```
+
+Les deux ont la taille et l'`order` de l'acteur. Le second argument d'`image`, un `ImageStyle`, change l'aspect : `image("/crate.png", { w: 60 })`. Avec `w` seul ou `h` seul, l'autre garde la forme de l'image, ou la taille d'une copie avec `repeat`. `box` prend les mêmes champs dans son `BoxStyle`, mais garde toujours la taille de l'acteur pour le côté que vous ne donnez pas.
+
+## Charger les images d'abord
+
+Appelez `preloadLooks` dans une scène. La scène commence quand les images sont là : le niveau ne s'affiche jamais sans le héros.
+
+```ts
+import { defineScene } from "@gwenjs/core/scene";
+
+export const Level = defineScene("Level", () => {
+  preloadLooks([sprite(knight), crate, door]);
+});
+```
+
+Une image que deux looks partagent est chargée une seule fois. Une boîte n'a pas d'image : elle ne charge rien.
+
+Une image qui ne se charge pas arrête la scène avec l'erreur `CORE:SCENE_PRELOAD_FAILED`. Sa `cause` est l'erreur de l'image. Hors de la fabrique d'une scène, `preloadLooks` lève la `GwenContextError` d'`onPreload`, qu'il appelle.
+
+La règle des noms vaut aussi pour `image` et `box` : aucune variable de ce nom dans un fichier qui les appelle sans import.
+
+## Écrire votre propre look
 
 Pour écrire votre propre look, utilisez les types `Look` et `LookSubject`. Ce paquet les exporte à nouveau, avec `VisualStyle`, `HexColor` et `AssetRef`.
 
