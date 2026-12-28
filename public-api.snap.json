@@ -1,0 +1,12 @@
+{
+  ".": {
+    "values": [],
+    "types": []
+  },
+  "./module": {
+    "values": [
+      "default"
+    ],
+    "types": []
+  }
+}

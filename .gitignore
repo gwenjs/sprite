@@ -1,0 +1,7 @@
+node_modules/
+dist/
+coverage/
+*.log
+.DS_Store
+# Written by the stack harness: the address of a throw-away registry.
+.npmrc
