@@ -33,6 +33,7 @@ import { Hero } from "../actors/Hero";
 export default definePlugin(() => ({ name: "fixture:game", setup: (engine) => engine.use(Hero.plugin) }));`,
     "src/actors/Hero.ts": `import { defineActor } from "@gwenjs/core/actor";
 const knight = defineSheet({ image: "/hero-of-the-test.png", frame: [20, 20], columns: 4, clips: { idle: { frames: [0] } } });
+export const look = sprite(knight);
 export const Hero = defineActor("Hero", () => { ${code} return {}; });`,
   };
   for (const [file, text] of Object.entries(files)) {
@@ -78,7 +79,7 @@ it("a game that lists no renderer does not build: the error names #gwen/visual",
   );
 }, 60_000);
 
-it("a sheet that nobody uses is not in the game", async () => {
+it("a sheet and a look that nobody uses are not in the game", async () => {
   const code = await bundle("unused", "");
   expect({
     game: code.includes("fixture:game"),
