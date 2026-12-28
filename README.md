@@ -7,7 +7,7 @@ Work in progress: nothing is published yet, and no renderer draws pictures yet. 
 
 | Entry | Names |
 |---|---|
-| `@gwenjs/sprite` | `defineSheet`, `useSprite`, `GwenSpriteError`, `SpriteErrorCodes`; types `HexColor`, `Sprite`, `SpriteChange`, `SpriteClip`, `SpriteErrorCode`, `SpriteSheet` |
+| `@gwenjs/sprite` | `defineSheet`, `sprite`, `useSprite`, `GwenSpriteError`, `SpriteErrorCodes`; types `Sprite`, `SpriteChange`, `SpriteClip`, `SpriteErrorCode`, `SpriteSheet`, and `AssetRef`, `HexColor`, `Look`, `LookSubject`, `VisualStyle` of `@gwenjs/schema` |
 | `@gwenjs/sprite/module` | `default`, the module to list in `gwen.config.ts` |
 
 ## Work on the package

@@ -4,15 +4,20 @@
       "GwenSpriteError",
       "SpriteErrorCodes",
       "defineSheet",
+      "sprite",
       "useSprite"
     ],
     "types": [
+      "AssetRef",
       "HexColor",
+      "Look",
+      "LookSubject",
       "Sprite",
       "SpriteChange",
       "SpriteClip",
       "SpriteErrorCode",
-      "SpriteSheet"
+      "SpriteSheet",
+      "VisualStyle"
     ]
   },
   "./module": {

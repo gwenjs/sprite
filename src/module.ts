@@ -5,7 +5,7 @@ export default defineGwenModule({
   meta: { name: "@gwenjs/sprite" },
   setup(_options, kit) {
     kit.addAutoImports(
-      ["defineSheet", "useSprite"].map((name) => ({ name, from: "@gwenjs/sprite" })),
+      ["defineSheet", "sprite", "useSprite"].map((name) => ({ name, from: "@gwenjs/sprite" })),
     );
   },
 });
