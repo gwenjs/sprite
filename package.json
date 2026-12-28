@@ -40,16 +40,19 @@
     "@gwenjs/kit": "^1.0.0-alpha.0"
   },
   "devDependencies": {
+    "@gwenjs/app": "1.0.0-integration.20261228132642.ge28331a",
     "@gwenjs/core": "1.0.0-integration.20261228132642.ge28331a",
     "@gwenjs/kit": "1.0.0-integration.20261228132642.ge28331a",
     "@gwenjs/plugin-conformance": "1.0.0-integration.20261228132642.ge28331a",
     "@gwenjs/schema": "1.0.0-integration.20261228132642.ge28331a",
+    "@gwenjs/vite": "1.0.0-integration.20261228132642.ge28331a",
     "@types/node": "^25.6.0",
     "oxfmt": "^0.36.0",
     "oxlint": "^1.51.0",
     "typescript": "^6.0.2",
     "vite": "^8.0.3",
     "vite-plugin-dts": "^4.5.4",
+    "vitepress": "^1.6.4",
     "vitest": "^4.1.2"
   },
   "gwen": {
