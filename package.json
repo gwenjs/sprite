@@ -30,6 +30,7 @@
     "dev": "vite build --watch",
     "build": "tsc --noEmit -p tsconfig.test.json && vite build",
     "test": "vitest run",
+    "test:wasm": "vitest run --config vitest.wasm.config.ts",
     "typecheck": "tsc --noEmit -p tsconfig.test.json",
     "lint": "oxlint --config oxlint.json src tests",
     "lint:fix": "oxlint --config oxlint.json --fix src tests",
@@ -39,6 +40,7 @@
     "docs:build": "vitepress build docs"
   },
   "peerDependencies": {
+    "@gwenjs/core": "^1.0.0-alpha.0",
     "@gwenjs/kit": "^1.0.0-alpha.0",
     "@gwenjs/schema": "^0.1.1"
   },
