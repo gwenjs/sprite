@@ -1,2 +1,3 @@
-/** `@gwenjs/sprite`: animated pictures for any renderer. This file names no renderer, and never will. */
-export {};
+/** `@gwenjs/sprite`: animated pictures for any renderer. This package names no renderer. */
+export { defineSheet } from "./sheet.js";
+export type { SpriteSheet } from "./sheet.js";
