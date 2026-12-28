@@ -34,6 +34,8 @@ export default definePlugin(() => ({ name: "fixture:game", setup: (engine) => en
     "src/actors/Hero.ts": `import { defineActor } from "@gwenjs/core/actor";
 const knight = defineSheet({ image: "/hero-of-the-test.png", frame: [20, 20], columns: 4, clips: { idle: { frames: [0] } } });
 export const look = sprite(knight);
+export const crate = image("/crate-of-the-test.png");
+export const door = box({ color: "#0d0d0e" });
 export const Hero = defineActor("Hero", () => { ${code} return {}; });`,
   };
   for (const [file, text] of Object.entries(files)) {
@@ -79,10 +81,22 @@ it("a game that lists no renderer does not build: the error names #gwen/visual",
   );
 }, 60_000);
 
-it("a sheet and a look that nobody uses are not in the game", async () => {
+it("a game that calls preloadLooks keeps the preload of the scenes of core", async () => {
+  const code = await bundle("preload", "globalThis.load = () => preloadLooks([look]);");
+  // Core drops the preload when the build sees no call of it, and `onPreload` then throws.
+  expect({
+    unknownName: code.includes("preloadLooks"),
+    registers: code.includes("onPreloadCbs.push("),
+    featureOff: code.includes("scenePreload"),
+  }).toEqual({ unknownName: false, registers: true, featureOff: false });
+}, 60_000);
+
+it("a sheet and the looks that nobody uses are not in the game", async () => {
   const code = await bundle("unused", "");
   expect({
     game: code.includes("fixture:game"),
     sheet: code.includes("/hero-of-the-test.png"),
-  }).toEqual({ game: true, sheet: false });
+    image: code.includes("/crate-of-the-test.png"),
+    box: code.includes("#0d0d0e"),
+  }).toEqual({ game: true, sheet: false, image: false, box: false });
 }, 60_000);

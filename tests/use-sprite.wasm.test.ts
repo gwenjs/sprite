@@ -3,10 +3,10 @@ import { afterEach, expect, it } from "vitest";
 import { defineSheet, useSprite } from "../src/index.js";
 import type { SpriteSheet } from "../src/index.js";
 import { closeGames, openGame } from "./support/game.js";
-import { drawn } from "./support/visual.js";
+import { drawn, resetVisual } from "./support/visual.js";
 
 afterEach(async () => {
-  drawn.length = 0;
+  resetVisual();
   await closeGames();
 });
 
