@@ -19,4 +19,13 @@ class Handle {
 
 export const useImage: VisualEntry["useImage"] = (look) => new Handle(look);
 export const useBox: VisualEntry["useBox"] = (look) => new Handle(look);
-export const preloadImage: VisualEntry["preloadImage"] = async () => undefined;
+/** The pictures that load now. Each one ends when the test calls `finish` or `fail`. */
+export const loads: { readonly url: string; finish(): void; fail(why: Error): void }[] = [];
+export const preloadImage: VisualEntry["preloadImage"] = ({ url }) =>
+  new Promise((finish, fail) => loads.push({ url, finish, fail }));
+
+/** Forgets what is drawn and what loads. Run it in `afterEach`. */
+export function resetVisual(): void {
+  drawn.length = 0;
+  loads.length = 0;
+}
