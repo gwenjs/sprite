@@ -59,7 +59,7 @@ The fields of a clip:
 | Field | Default | Meaning |
 |---|---|---|
 | `frames` | required | The cells to show, in order. |
-| `fps` | `10` | Cells shown in one second of game time. |
+| `fps` | `10` | Cells shown in one second of game time. More than 0. |
 | `once` | `false` | `true` plays the clip once and stays on its last cell. |
 
 `defineSheet` loads nothing. A sheet that the game does not use is not in the build.
