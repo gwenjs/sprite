@@ -4,7 +4,7 @@ import type { AssetRef } from "@gwenjs/schema";
 export interface SpriteClip {
   /** The cells to show, in order. Cell 0 is at the top left; count to the right, then down. */
   readonly frames: readonly number[];
-  /** Cells shown in one second of game time. Default: 10. */
+  /** Cells shown in one second of game time, more than 0. Default: 10. */
   readonly fps?: number;
   /** Plays once and stays on the last cell. Default: it starts again. */
   readonly once?: boolean;

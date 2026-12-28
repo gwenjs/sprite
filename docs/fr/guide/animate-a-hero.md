@@ -59,7 +59,7 @@ Un clip a ces champs :
 | Champ | Défaut | Rôle |
 |---|---|---|
 | `frames` | obligatoire | Les cases à montrer, dans l'ordre. |
-| `fps` | `10` | Nombre de cases par seconde de temps de jeu. |
+| `fps` | `10` | Nombre de cases par seconde de temps de jeu. Plus grand que 0. |
 | `once` | `false` | `true` joue le clip une fois et reste sur sa dernière case. |
 
 `defineSheet` ne charge rien. Une planche que le jeu n'utilise pas n'est pas dans le build.
