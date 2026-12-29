@@ -2,7 +2,7 @@
 
 Animated sprites for the [GWEN](https://github.com/gwenjs/gwen) game framework, on any renderer.
 
-Work in progress: nothing is published yet, and no renderer draws pictures yet. The plan is in
+Work in progress: nothing is published yet. The plan is in
 [issue #1](https://github.com/gwenjs/sprite/issues/1).
 
 | Entry | Names |
@@ -28,3 +28,8 @@ two other files if you do not want the new pins. `git grep -n 127.0.0.1` must fi
 
 Then `pnpm lint`, `pnpm format:check`, `pnpm test` and `pnpm test:wasm` (a real engine). `pnpm docs:dev` shows the docs.
 The tests read `dist`, so build first.
+
+`pnpm test:e2e` builds the game of `fixtures/hero` with `@gwenjs/renderer-html`, then with
+`@gwenjs/renderer-three`, and runs the same tests on both in Chromium. The two renderers are not in the
+tarballs: add `--publish https://github.com/gwenjs/renderer-html --publish https://github.com/gwenjs/renderer-three`
+to the script above, and run the tests with its `--cmd`, while its registry is up.

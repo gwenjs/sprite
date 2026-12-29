@@ -1,6 +1,6 @@
 # Animer un héros
 
-**En cours de travail.** Le paquet n'est pas encore sur npm : l'installation ci-dessous ne marche pas aujourd'hui. Aucun moteur de rendu ne dessine encore d'images : elles arrivent avec [gwen#2040](https://github.com/gwenjs/gwen/issues/2040).
+**En cours de travail.** Le paquet n'est pas encore sur npm : l'installation ci-dessous ne marche pas aujourd'hui. Les moteurs de rendu qui dessinent des images, `@gwenjs/renderer-html` et `@gwenjs/renderer-three`, ne sont pas publiés non plus dans cette version.
 
 Un héros qui court et qui saute a besoin d'une seule image, appelée **planche**. L'image est coupée en cases de même taille. Un **clip** est une liste de cases qui porte un nom.
 
