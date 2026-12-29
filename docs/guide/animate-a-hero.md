@@ -1,6 +1,6 @@
 # Animate a hero
 
-**Work in progress.** The package is not on npm yet, so the install below does not work today. No renderer draws pictures yet either: they come with [gwen#2040](https://github.com/gwenjs/gwen/issues/2040).
+**Work in progress.** The package is not on npm yet, so the install below does not work today. The renderers that draw pictures, `@gwenjs/renderer-html` and `@gwenjs/renderer-three`, are not published in that version either.
 
 A hero that runs and jumps needs one picture, called a **sheet**. The picture is cut in cells of the same size. A **clip** is a list of cells with a name.
 
