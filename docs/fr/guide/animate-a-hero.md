@@ -117,7 +117,7 @@ const mapped = sprite(knight, { climb: "run" });
 
 Un état sans clip est une erreur de type, là où l'acteur prend le look.
 
-Ne nommez pas une variable `sprite` dans un fichier qui appelle `sprite` sans import : le build laisse alors l'appel sans son import. Nommez la variable `body`, ou importez `sprite` vous-même.
+Une variable dans une fonction peut aussi s'appeler `sprite`, dans le même fichier. Mais `const sprite = sprite(knight)` est une erreur, comme dans tout JavaScript : nommez cette variable `body`. Quelques formes rares cachent encore la fonction : la liste est à `autoImports`, dans [l'API de `@gwenjs/vite`](https://github.com/gwenjs/gwen/blob/v1-alpha/docs/fr/api/vite.md).
 
 Un acteur qui revient d'un groupe de réutilisation repart avec son premier clip, de son premier côté.
 
@@ -150,7 +150,7 @@ Une image que deux looks partagent est chargée une seule fois. Une boîte n'a p
 
 Une image qui ne se charge pas arrête la scène avec l'erreur `CORE:SCENE_PRELOAD_FAILED`. Sa `cause` est l'erreur de l'image. Hors de la fabrique d'une scène, `preloadLooks` lève la `GwenContextError` d'`onPreload`, qu'il appelle.
 
-La règle des noms vaut aussi pour `image` et `box` : aucune variable de ce nom dans un fichier qui les appelle sans import.
+Ce que le guide dit plus haut d'une variable nommée `sprite` vaut aussi pour `image` et `box`.
 
 ## Écrire votre propre look
 
