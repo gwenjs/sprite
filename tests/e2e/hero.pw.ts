@@ -149,5 +149,5 @@ test("a file calls sprite, image and box with no import, and gives their names t
 }) => {
   await open(page);
   // The looks come from the functions, and the places from the variables.
-  expect(await look(page)).toMatchObject({ at: { coin: 120, crate: -120 }, floor: true });
+  expect(await look(page)).toMatchObject({ at: { coin: 120, crate: -120, floor: 0 } });
 });
