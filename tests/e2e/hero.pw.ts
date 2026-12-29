@@ -143,3 +143,11 @@ test("a state plays the clip that sprite() gives it, from a picture that is in t
   expect(coins).toEqual(new Set(["coin 0", "coin 1"]));
   expect(files.filter((file) => file.endsWith(".png"))).toEqual(["/knight.png"]);
 });
+
+test("a file calls sprite, image and box with no import, and gives their names to its own variables", async ({
+  page,
+}) => {
+  await open(page);
+  // The looks come from the functions, and the places from the variables.
+  expect(await look(page)).toMatchObject({ at: { coin: 120, crate: -120 }, floor: true });
+});
