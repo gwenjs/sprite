@@ -16,6 +16,7 @@ const COIN = { "#c00040": "coin 0", "#0040c0": "coin 1" };
 /** The right half of the cells of the hero. */
 const DARK = "#203040";
 const FLOOR = "#8a5a2b";
+const CRATE = "#00a060";
 
 export interface Seen {
   /** The cells of the hero on the screen: one, or none before it is drawn. */
@@ -25,6 +26,8 @@ export interface Seen {
   /** The middle of the hero, from the middle of the screen. */
   readonly x: number;
   readonly coin: readonly string[];
+  /** The middle of the coin and of the crate, as `x`. */
+  readonly at: { readonly coin: number | undefined; readonly crate: number | undefined };
   readonly floor: boolean;
 }
 
@@ -49,10 +52,10 @@ export async function look(page: Page): Promise<Seen> {
       // Less than 50 pixels are a blurred edge.
       return [...sums.values()].map(({ n, x }) => (n < 50 ? undefined : x / n));
     },
-    { data: picture, colors: [...Object.keys(HERO), ...Object.keys(COIN), DARK, FLOOR] },
+    { data: picture, colors: [...Object.keys(HERO), ...Object.keys(COIN), DARK, FLOOR, CRATE] },
   );
   const cells = Object.values(HERO).length;
-  const [dark, floor] = found.slice(-2);
+  const [dark, floor, crate] = found.slice(-3);
   const color = found.slice(0, cells).find((x) => x !== undefined);
   const whole = color !== undefined && dark !== undefined;
   return {
@@ -60,6 +63,7 @@ export async function look(page: Page): Promise<Seen> {
     facing: whole ? (dark > color ? "right" : "left") : undefined,
     x: whole ? (dark + color) / 2 : NaN,
     coin: Object.values(COIN).filter((_, i) => found[cells + i] !== undefined),
+    at: { coin: found.slice(cells, -3).find((x) => x !== undefined), crate },
     floor: floor !== undefined,
   };
 }
