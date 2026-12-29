@@ -1,0 +1,79 @@
+/** What a player sees, read in pictures of the page: nothing here knows the renderer. */
+import type { Page } from "@playwright/test";
+
+/** The colour of the left half of each cell of `public/knight.png`, then of `src/art/coin.png`. */
+const HERO = {
+  "#ff0000": "idle 0",
+  "#ff8000": "idle 1",
+  "#00ff00": "run 0",
+  "#00ffff": "run 1",
+  "#0000ff": "run 2",
+  "#ff00ff": "run 3",
+  "#ffff00": "jump",
+  "#808080": "fall",
+};
+const COIN = { "#c00040": "coin 0", "#0040c0": "coin 1" };
+/** The right half of the cells of the hero. */
+const DARK = "#203040";
+const FLOOR = "#8a5a2b";
+
+export interface Seen {
+  /** The cells of the hero on the screen: one, or none before it is drawn. */
+  readonly hero: readonly string[];
+  /** The dark half of a cell is its front. */
+  readonly facing: "left" | "right" | undefined;
+  /** The middle of the hero, from the middle of the screen. */
+  readonly x: number;
+  readonly coin: readonly string[];
+  readonly floor: boolean;
+}
+
+export async function look(page: Page): Promise<Seen> {
+  const picture = (await page.screenshot()).toString("base64");
+  const found = await page.evaluate(
+    async ({ data, colors }) => {
+      const blob = await (await fetch(`data:image/png;base64,${data}`)).blob();
+      const bitmap = await createImageBitmap(blob);
+      const { width, height } = bitmap;
+      const context = new OffscreenCanvas(width, height).getContext("2d");
+      if (context === null) throw new Error("no 2d context");
+      context.drawImage(bitmap, 0, 0);
+      const bytes = new DataView(context.getImageData(0, 0, width, height).data.buffer);
+      const sums = new Map(colors.map((color) => [parseInt(color.slice(1), 16), { n: 0, x: 0 }]));
+      for (let at = 0; at < width * height; at += 1) {
+        const sum = sums.get(bytes.getUint32(at * 4) >>> 8);
+        if (sum === undefined) continue;
+        sum.n += 1;
+        sum.x += (at % width) + 0.5 - width / 2;
+      }
+      // Less than 50 pixels are a blurred edge.
+      return [...sums.values()].map(({ n, x }) => (n < 50 ? undefined : x / n));
+    },
+    { data: picture, colors: [...Object.keys(HERO), ...Object.keys(COIN), DARK, FLOOR] },
+  );
+  const cells = Object.values(HERO).length;
+  const [dark, floor] = found.slice(-2);
+  const color = found.slice(0, cells).find((x) => x !== undefined);
+  const whole = color !== undefined && dark !== undefined;
+  return {
+    hero: Object.values(HERO).filter((_, i) => found[i] !== undefined),
+    facing: whole ? (dark > color ? "right" : "left") : undefined,
+    x: whole ? (dark + color) / 2 : NaN,
+    coin: Object.values(COIN).filter((_, i) => found[cells + i] !== undefined),
+    floor: floor !== undefined,
+  };
+}
+
+/** Runs the clock of the page for `ms`, and looks every 32 ms: each time, at least one step was made. */
+export async function watch(page: Page, ms: number): Promise<Seen[]> {
+  const seen: Seen[] = [];
+  for (let spent = 0; spent < ms; spent += 32) {
+    await page.clock.runFor(32);
+    seen.push(await look(page));
+  }
+  return seen;
+}
+
+/** The cells of the hero in their order, each one once as long as it stays. */
+export const clip = (seen: readonly Seen[]): string[] =>
+  seen.map(({ hero }) => hero.join("+")).filter((cell, i, all) => cell !== all[i - 1]);
