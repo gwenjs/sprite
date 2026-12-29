@@ -130,7 +130,7 @@ test("preloadLooks: with a slow picture, no frame shows the floor without the he
   expect(waiting.filter(({ floor, hero }) => floor || hero.length > 0)).toEqual([]);
   send();
   const seen = [];
-  for (let i = 0; i < 300 && !seen.at(-1)?.floor; i += 1) seen.push(...(await watch(page, 32)));
+  for (let i = 0; i < 300 && !seen.at(-1)?.floor; i += 1) seen.push(...(await watch(page, 16, 16)));
   expect(seen.filter(({ floor }) => floor).map(({ hero }) => hero)).toEqual([["idle 0"]]);
 });
 

@@ -64,11 +64,14 @@ export async function look(page: Page): Promise<Seen> {
   };
 }
 
-/** Runs the clock of the page for `ms`, and looks every 32 ms: each time, at least one step was made. */
-export async function watch(page: Page, ms: number): Promise<Seen[]> {
+/**
+ * Runs the clock of the page for `ms`, and looks every 32 ms: each time, at least one step was made.
+ * The page makes a frame every 16 ms: with `every` 16, each frame is seen.
+ */
+export async function watch(page: Page, ms: number, every = 32): Promise<Seen[]> {
   const seen: Seen[] = [];
-  for (let spent = 0; spent < ms; spent += 32) {
-    await page.clock.runFor(32);
+  for (let spent = 0; spent < ms; spent += every) {
+    await page.clock.runFor(every);
     seen.push(await look(page));
   }
   return seen;

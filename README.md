@@ -24,7 +24,7 @@ node <gwen>/scripts/stack/registry.mjs run --out . --satellite <this-directory> 
 
 The script moves the `@gwenjs/*` pins of `package.json` and the lockfile to the version of that run, and
 writes a `.npmrc` with the address of a registry that stops with it: delete `.npmrc`, and restore the
-two other files if you do not want the new pins. `git grep -n 127.0.0.1` must find it in this README only.
+two other files if you do not want the new pins. `git grep -n 127.0.0.1 package.json pnpm-lock.yaml` must find nothing.
 
 Then `pnpm lint`, `pnpm format:check`, `pnpm test` and `pnpm test:wasm` (a real engine). `pnpm docs:dev` shows the docs.
 The tests read `dist`, so build first.
