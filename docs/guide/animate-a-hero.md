@@ -117,7 +117,7 @@ const mapped = sprite(knight, { climb: "run" });
 
 A state with no clip is a type error where the actor takes the look.
 
-Do not name a variable `sprite` in a file that calls `sprite` with no import: the build then leaves the call without its import. Name the variable `body`, or import `sprite` yourself.
+A variable of the same file can have the name `sprite` too. It hides the function only where it reaches, as in all JavaScript: `const sprite = sprite(knight)` is an error, so name that variable `body`.
 
 An actor that comes back from a pool starts again with its first clip, on its first side.
 
@@ -150,7 +150,7 @@ A picture that two looks share is loaded once. A box has no picture: it loads no
 
 A picture that does not load stops the scene with the error `CORE:SCENE_PRELOAD_FAILED`. Its `cause` is the error of the picture. Outside the factory of a scene, `preloadLooks` throws the `GwenContextError` of `onPreload`, which it calls.
 
-The rule of the names holds for `image` and `box` too: no variable of that name in a file that calls them with no import.
+The same holds for the names `image` and `box`.
 
 ## Write your own look
 

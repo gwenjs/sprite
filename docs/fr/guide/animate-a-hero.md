@@ -117,7 +117,7 @@ const mapped = sprite(knight, { climb: "run" });
 
 Un état sans clip est une erreur de type, là où l'acteur prend le look.
 
-Ne nommez pas une variable `sprite` dans un fichier qui appelle `sprite` sans import : le build laisse alors l'appel sans son import. Nommez la variable `body`, ou importez `sprite` vous-même.
+Une variable du même fichier peut aussi s'appeler `sprite`. Elle ne cache la fonction que là où elle est visible, comme dans tout JavaScript : `const sprite = sprite(knight)` est une erreur, alors nommez cette variable `body`.
 
 Un acteur qui revient d'un groupe de réutilisation repart avec son premier clip, de son premier côté.
 
@@ -150,7 +150,7 @@ Une image que deux looks partagent est chargée une seule fois. Une boîte n'a p
 
 Une image qui ne se charge pas arrête la scène avec l'erreur `CORE:SCENE_PRELOAD_FAILED`. Sa `cause` est l'erreur de l'image. Hors de la fabrique d'une scène, `preloadLooks` lève la `GwenContextError` d'`onPreload`, qu'il appelle.
 
-La règle des noms vaut aussi pour `image` et `box` : aucune variable de ce nom dans un fichier qui les appelle sans import.
+C'est pareil pour les noms `image` et `box`.
 
 ## Écrire votre propre look
 
