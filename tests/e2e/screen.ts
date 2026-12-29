@@ -1,7 +1,7 @@
 /** What a player sees, read in pictures of the page: nothing here knows the renderer. */
 import type { Page } from "@playwright/test";
 
-/** The colour of the left half of each cell of `public/knight.png`, then of `src/art/coin.png`. */
+/** The colour of the left half of each cell of `public/knight.png`. */
 const HERO = {
   "#ff0000": "idle 0",
   "#ff8000": "idle 1",
@@ -12,6 +12,7 @@ const HERO = {
   "#ffff00": "jump",
   "#808080": "fall",
 };
+/** The coin, the floor and the crate have one colour in their whole cell or box. */
 const COIN = { "#c00040": "coin 0", "#0040c0": "coin 1" };
 /** The right half of the cells of the hero. */
 const DARK = "#203040";
@@ -26,8 +27,8 @@ export interface Seen {
   /** The middle of the hero, from the middle of the screen. */
   readonly x: number;
   readonly coin: readonly string[];
-  /** The middle of the coin and of the crate, as `x`. */
-  readonly at: { readonly coin: number | undefined; readonly crate: number | undefined };
+  /** The middle of each thing, as `x`. */
+  readonly at: Readonly<Record<"coin" | "crate" | "floor", number | undefined>>;
   readonly floor: boolean;
 }
 
@@ -63,7 +64,7 @@ export async function look(page: Page): Promise<Seen> {
     facing: whole ? (dark > color ? "right" : "left") : undefined,
     x: whole ? (dark + color) / 2 : NaN,
     coin: Object.values(COIN).filter((_, i) => found[cells + i] !== undefined),
-    at: { coin: found.slice(cells, -3).find((x) => x !== undefined), crate },
+    at: { coin: found.slice(cells, -3).find((x) => x !== undefined), crate, floor },
     floor: floor !== undefined,
   };
 }
