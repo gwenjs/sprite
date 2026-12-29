@@ -56,7 +56,7 @@ describe("repository shape", () => {
     expect(ci).toMatch(/^ {2}pull_request:$/m);
     expect(ci).not.toMatch(/pull_request:\s*\n\s*branches:/);
     expect(ci).toContain("uses: gwenjs/gwen/.github/workflows/plugin-conformance.yml@v1-alpha");
-    expect(ci).toContain("needs: [lint, conformance]");
+    expect(ci).toContain("needs: [lint, conformance, e2e]");
   });
 
   it("release-please manages the root package from version 0.0.0", () => {
