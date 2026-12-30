@@ -8,17 +8,17 @@ let count = 0;
 
 export interface Game {
   readonly engine: GwenEngine;
-  /** Runs `steps` frames of 1/60 s, of one step each. */
-  advance(steps: number): Promise<void>;
+  /** Runs `steps` frames, of one step each with 1/60 s. */
+  advance(steps: number, seconds?: number): Promise<void>;
   /** One actor made by `setup`. `api` is what `setup` returned. */
   spawn<Api>(setup: () => Api): Promise<{ readonly api: Api; despawn(): void }>;
   /** A pool that holds one actor made by `setup`: `acquire` gives it a new life. */
   pool<Api>(setup: () => Api): Promise<{ acquire(): Api; release(): void }>;
 }
 
-/** A real engine on the real WASM. */
-export async function openGame(): Promise<Game> {
-  const handle = await createRealEngine({ variant: "light", maxEntities: 16 });
+/** A real engine on the real WASM. With `physicsHz`, it makes that many steps a second, as a game does. */
+export async function openGame(physicsHz = 0): Promise<Game> {
+  const handle = await createRealEngine({ variant: "light", maxEntities: 16, physicsHz });
   handles.push(handle);
   const { engine } = handle;
   const define = async <Api>(setup: () => Api) => {
@@ -37,7 +37,7 @@ export async function openGame(): Promise<Game> {
   };
   return {
     engine,
-    advance: (steps) => handle.advance(steps, 1 / 60),
+    advance: (steps, seconds = 1 / 60) => handle.advance(steps, seconds),
     async spawn(setup) {
       const { Actor, api } = await define(setup);
       const actors = engine.run(() => useActor(Actor));
