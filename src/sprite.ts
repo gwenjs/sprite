@@ -2,6 +2,7 @@ import type { Look, LookSubject } from "@gwenjs/schema";
 import { onReset } from "#gwen/actor";
 import { onAfterUpdate } from "#gwen/system";
 import type { SpriteSheet } from "./sheet.js";
+import { useDrawnState } from "./use-drawn-state.js";
 import { useSprite } from "./use-sprite.js";
 
 /** The names that `Names` always has: no optional one, and none of a pattern. */
@@ -25,6 +26,7 @@ export function sprite(sheet: SpriteSheet, clips: Readonly<Record<string, string
   const look = (subject: LookSubject): void => {
     const clip = (): string => names.get(subject.state) ?? subject.state;
     const view = useSprite({ ...sheet, order: sheet.order ?? subject.order ?? 0 }, clip());
+    const drawn = useDrawnState(clip());
     const start = subject.facing;
     let facing: LookSubject["facing"] = 1;
     const face = (side: LookSubject["facing"]): void => {
@@ -33,9 +35,9 @@ export function sprite(sheet: SpriteSheet, clips: Readonly<Record<string, string
     face(start);
     // As the clip of `useSprite`: an actor that comes back from its pool starts again.
     onReset(() => face(start));
-    // After `onUpdate`: the picture shows the state of this step, in any order of the updates.
-    onAfterUpdate(() => {
-      view.play(clip());
+    // After `onUpdate`: the state of this step is there, in any order of the updates.
+    onAfterUpdate((dt) => {
+      view.play(drawn(clip(), dt));
       face(subject.facing);
     });
   };

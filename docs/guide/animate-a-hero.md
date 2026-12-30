@@ -107,7 +107,7 @@ Some actors take a `Look`: a function that draws them. `sprite` makes one from a
 export const look = sprite(knight);
 ```
 
-The look plays the clip named like the state of the actor, and flips the picture when the actor faces left. The clip changes in the same step as the state, when an `onUpdate` changes the state.
+The look plays the clip named like the state of the actor, and flips the picture when the actor faces left. While the actor goes up or down, its picture is still on its way to its new place: the clip then follows the state two steps later. So a hero that lands stands once it is on the floor. The clip of a jump starts with the jump. The one of an actor that does not go up or down changes in the same step as the state.
 
 When a state has no clip of its name, give it one. You can also give another clip to a state that has one. The other states keep the clip of their name:
 
