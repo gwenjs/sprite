@@ -64,6 +64,7 @@
   },
   "gwen": {
     "type": "plugin",
-    "errorPrefix": "SPRITE"
+    "errorPrefix": "SPRITE",
+    "moduleOptional": true
   }
 }
