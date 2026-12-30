@@ -107,7 +107,7 @@ Certains acteurs prennent un `Look` : une fonction qui les dessine. `sprite` en 
 export const look = sprite(knight);
 ```
 
-Le look joue le clip qui porte le nom de l'état de l'acteur, et retourne l'image quand l'acteur regarde à gauche. Le clip change dans le même pas que l'état, quand un `onUpdate` change l'état.
+Le look joue le clip qui porte le nom de l'état de l'acteur, et retourne l'image quand l'acteur regarde à gauche. Quand l'acteur monte ou descend, son image est encore en chemin vers sa nouvelle place : le clip suit alors l'état avec deux pas de retard. Un héros qui atterrit est donc debout une fois au sol. Le clip d'un saut commence avec le saut. Celui d'un acteur qui ne monte ni ne descend change dans le même pas que l'état.
 
 Quand un état n'a pas de clip à son nom, donnez-lui-en un. Vous pouvez aussi donner un autre clip à un état qui en a un. Les autres états gardent le clip de leur nom :
 
