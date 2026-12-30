@@ -10,7 +10,7 @@ Un héros qui court et qui saute a besoin d'une seule image, appelée **planche*
 gwen add @gwenjs/sprite
 ```
 
-La commande ajoute le module dans `gwen.config.ts`. Le jeu utilise ensuite toutes les fonctions de ce paquet sans import. Le module est facultatif : il ajoute seulement les imports automatiques.
+La commande ajoute le module dans `gwen.config.ts`. Le jeu utilise ensuite toutes les fonctions de ce paquet sans import. Le module est facultatif : il ajoute seulement les imports automatiques, et un jeu sans lui importe chaque fonction depuis `@gwenjs/sprite`.
 
 ```ts
 // gwen.config.ts
