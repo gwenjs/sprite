@@ -10,7 +10,7 @@ Work in progress: nothing is published yet. The plan is in
 | `@gwenjs/sprite` | `box`, `defineSheet`, `image`, `preloadLooks`, `sprite`, `useSprite`, `GwenSpriteError`, `SpriteErrorCodes`; types `BoxStyle`, `ImageStyle`, `Sprite`, `SpriteChange`, `SpriteClip`, `SpriteErrorCode`, `SpriteSheet`, and `AssetRef`, `HexColor`, `Look`, `LookSubject`, `VisualStyle` of `@gwenjs/schema` |
 | `@gwenjs/sprite/module` | `default`, the module to list in `gwen.config.ts` |
 
-The module is optional: it only adds the auto-imports.
+The module is optional: it only adds the auto-imports, and a game without it imports each function from `@gwenjs/sprite`.
 
 ## Work on the package
 

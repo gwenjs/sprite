@@ -10,7 +10,7 @@ A hero that runs and jumps needs one picture, called a **sheet**. The picture is
 gwen add @gwenjs/sprite
 ```
 
-The command lists the module in `gwen.config.ts`. The game then uses every function of this package with no import. The module is optional: it only adds the auto-imports.
+The command lists the module in `gwen.config.ts`. The game then uses every function of this package with no import. The module is optional: it only adds the auto-imports, and a game without it imports each function from `@gwenjs/sprite`.
 
 ```ts
 // gwen.config.ts
